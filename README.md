@@ -34,8 +34,11 @@ CMD /var/www/html/docker/init.sh
 Each actively maintained alpine/php combination has its own Dockerfile under
 `versions/<image-tag>/Dockerfile`, and the folder name is the docker image tag. All of them build with
 the repo root as the build context, so they share the top-level `config/` files instead of duplicating
-them. There is no separate revision suffix on the tag (no more `-1`, `-2`, ...) — a fix to a version is
-just a commit to that folder's Dockerfile, and history lives in `git log`, not in the tag name.
+them.
+
+A fix or update to a version's Dockerfile bumps a revision suffix on the image tag: `-r1`, `-r2`, `-r3`,
+and so on (e.g. `alpine3.24-php8.5-r3`, then `alpine3.24-php8.5-r4` for the next fix). The tag without a
+suffix is the first/original revision. See the table below for examples.
 
 Images are built and pushed to Docker Hub manually, per version, from the repo root:
 
@@ -47,10 +50,12 @@ docker build --platform=linux/amd64 -f versions/alpine3.23-php8.5/Dockerfile -t 
 docker push crossrt/nginx-php-fpm-laravel:alpine3.23-php8.5
 ```
 
-|image tag| alpine | php | nginx | notes |
-|--|--|--|--| -- |
-|alpine3.24-php8.5|3.24.1|8.5.10|1.30.4-r1|
-|alpine3.23-php8.5|3.23.5|8.5.6|1.28.3-r4|
+|image tag| alpine | php | nginx | curl | notes |
+|--|--|--|--| -- | -- |
+|alpine3.24-php8.5-r4|3.24.1|8.5.12|1.30.4-r1|8.14.1| upgrades php to 8.5.12 as per request for developer team |
+|alpine3.24-php8.5-r3|3.24.1|8.5.10|1.30.4-r1|8.14.1| uses curl with version 8.14.1 to avoid issues in curl version 8.22 |
+|alpine3.24-php8.5|3.24.1|8.5.10|1.30.4-r1| | |
+|alpine3.23-php8.5|3.23.5|8.5.6|1.28.3-r4| | |
 
 Older tags (`alpine3.19-php8.3-3`, `alpine3.18-php8.1-*`, `alpine3.13-php7.4`, ...) are still available as
 git tags from before this repo moved to the `versions/` folder layout, but are no longer maintained.
