@@ -52,6 +52,10 @@ docker push crossrt/nginx-php-fpm-laravel:alpine3.23-php8.5
 
 |image tag| alpine | php | nginx | curl | notes |
 |--|--|--|--| -- | -- |
+|alpine3.24-php8.2-r1|3.24.4|8.2.36|1.30.7|8.14.1| upgrades php to 8.2.36 and nginx to 1.30.7 |
+|alpine3.24-php8.3-r1|3.24.1|8.3.37|1.30.7|8.14.1| upgrades php to 8.3.37 and nginx to 1.30.7 |
+|alpine3.24-php8.4-r1|3.24.1|8.4.28|1.30.7|8.14.1| upgrades php to 8.4.28 and nginx to 1.30.7 |
+|alpine3.24-php8.5-r5|3.24.1|8.5.13|1.30.7|8.14.1| upgrades php to 8.5.13 and nginx to 1.30.7 |
 |alpine3.24-php8.4|3.24.1|8.4.27|1.30.4|8.14.1| uses php version 8.4.27 to provide fix for CVE-2026-109618 and CVE-2026-109619 |
 |alpine3.24-php8.3|3.24.1|8.3.36|1.30.4|8.14.1| uses php version 8.3.36 to provide fix for CVE-2026-109618 and CVE-2026-109619 |
 |alpine3.24-php8.2|3.24.3|8.2.35|1.30.4-r1|8.14.1| uses php version 8.2.35 to provide fix for CVE-2026-109618 and CVE-2026-109619 |

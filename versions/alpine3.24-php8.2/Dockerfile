@@ -1,4 +1,4 @@
-FROM php:8.2.35-fpm-alpine3.24
+FROM php:8.2-fpm-alpine3.24
 
 RUN apk --no-cache add bash \
   gettext \
@@ -14,7 +14,7 @@ RUN apk --no-cache add \
   libpng-dev \
   libzip-dev
 
-# Already built into the php:8.2.35-fpm-alpine3.24 base image:
+# Already built into the php:8.2-fpm-alpine3.24 base image:
 # ctype, curl, dom, fileinfo, iconv, json, mbstring, openssl, pdo,
 # pdo_sqlite, phar, posix, session, simplexml, sodium, sqlite3, tokenizer,
 # xml, xmlreader, xmlwriter, zlib, opcache
